@@ -1,0 +1,34 @@
+scalar DateTime
+
+enum TaskStatus {
+    PROCESSING
+    COMPLETED
+}
+
+type Model {
+    id: ID!
+    previewUrl: String!
+}
+
+type Pose {
+    id: ID!
+    previewUrl: String!
+}
+
+type TaskConfig {
+    model: Model!
+    image: String!
+}
+
+type Task {
+    id: ID!
+    title: String!
+    config: TaskConfig!
+    status: TaskStatus!
+    eta: DateTime!
+    resultImage: String
+}
+
+type Query {
+    tasks: [Task!]!
+}
