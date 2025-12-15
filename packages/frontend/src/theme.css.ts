@@ -58,27 +58,23 @@ export const [theme, themeVars] = createTheme({
       "linear-gradient(315deg, rgba(245, 200, 245, 0.80) 0%, rgba(218, 221, 250, 0.80) 83.85%);",
     textBg:
       "linear-gradient(180deg, rgba(66, 66, 66, 0.0001) 0%, rgba(66, 66, 66, 0.0553901) 11.38%, rgba(66, 66, 66, 0.107699) 20.49%, rgba(66, 66, 66, 0.157431) 27.7%, rgba(66, 66, 66, 0.204989) 33.38%, rgba(66, 66, 66, 0.250776) 37.89%, rgba(66, 66, 66, 0.295196) 41.61%, rgba(66, 66, 66, 0.338652) 44.9%, rgba(66, 66, 66, 0.381547) 48.13%, rgba(66, 66, 66, 0.424286) 51.67%, rgba(66, 66, 66, 0.46727) 55.88%, rgba(66, 66, 66, 0.510903) 61.14%, rgba(66, 66, 66, 0.55559) 67.82%, rgba(65, 65, 65, 0.601733) 76.27%, rgba(65, 65, 65, 0.649735) 86.88%, rgba(65, 65, 65, 0.7) 100%)",
-    gradientOutline: "linear-gradient(135deg, #EE9AE5 0%, #5961F9 100%)"
+    gradientOutline: "linear-gradient(135deg, #EE9AE5 0%, #5961F9 100%)",
   },
 });
 
 export const shadow = styleVariants({
   xs: { boxShadow: "0px 1px 2px 0px rgba(16, 24, 40, 0.05)" },
   sm: {
-    boxShadow:
-      "0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10)",
+    boxShadow: "0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10)",
   },
   md: {
-    boxShadow:
-      "0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.10)",
+    boxShadow: "0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.10)",
   },
   lg: {
-    boxShadow:
-      "0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08)",
+    boxShadow: "0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08)",
   },
   xl: {
-    boxShadow:
-      "0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08)",
+    boxShadow: "0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08)",
   },
   xxl: {
     boxShadow: "0px 24px 48px -12px rgba(16, 24, 40, 0.18)",
@@ -149,8 +145,5 @@ export const breakpoints = {
 };
 
 export const screens = Object.fromEntries(
-  Object.entries(breakpoints).map(([key, value]) => [
-    key,
-    `screen and (min-width: ${value})`,
-  ])
+  Object.entries(breakpoints).map(([key, value]) => [key, `screen and (min-width: ${value})`]),
 ) as Record<keyof typeof breakpoints, string>;

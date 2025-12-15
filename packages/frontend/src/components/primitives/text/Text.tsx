@@ -13,10 +13,7 @@ export interface TextProps {
 export const Text = (props: PropsWithChildren<TextProps>) => {
   return (
     <div
-      className={clsx(
-        typography.text({ size: props.size, weight: props.weight }),
-        props.className
-      )}
+      className={clsx(typography.text({ size: props.size, weight: props.weight }), props.className)}
       style={props.color ? { color: props.color } : undefined}
       onClick={props.onClick}
     >

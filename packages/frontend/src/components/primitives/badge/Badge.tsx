@@ -17,20 +17,12 @@ export interface BadgeProps {
 }
 
 export const Badge = forwardRef(
-  (
-    props: PropsWithChildren<BadgeProps>,
-    ref: React.ForwardedRef<HTMLDivElement>,
-  ) => {
+  (props: PropsWithChildren<BadgeProps>, ref: React.ForwardedRef<HTMLDivElement>) => {
     const size = props.size ?? "md";
 
     const iconPosition = props.iconPosition ?? "leading";
     const iconElement = props.icon && (
-      <props.icon
-        stroke="currentColor"
-        width={14}
-        height={14}
-        {...props.iconProps}
-      />
+      <props.icon stroke="currentColor" width={14} height={14} {...props.iconProps} />
     );
 
     return (
