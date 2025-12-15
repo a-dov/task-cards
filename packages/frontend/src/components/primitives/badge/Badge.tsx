@@ -1,8 +1,8 @@
 import clsx from "clsx";
 import React, { forwardRef, PropsWithChildren } from "react";
-import { Row } from "../row/Row.tsx";
-import { Text } from "../text/Text.tsx";
-import { container, text } from "./style.css.ts";
+import { Row } from "@/components/primitives/row/Row.tsx";
+import { Text } from "@/components/primitives/text/Text.tsx";
+import { container, text } from "@/components/primitives/badge/style.css.ts";
 
 export interface BadgeProps {
   text: string;

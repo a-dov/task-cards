@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { PropsWithChildren } from "react";
-import {typography} from "../theme.css.ts";
+import { typography } from "@/theme.css.ts";
 
 export interface TextProps {
   size: "xl" | "lg" | "md" | "sm" | "xs" | "ms";

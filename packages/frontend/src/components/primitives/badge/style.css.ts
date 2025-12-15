@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { themeVars } from "../theme.css.ts";
+import { themeVars } from "@/theme.css.ts";
 
 export const container = recipe({
   base: {
