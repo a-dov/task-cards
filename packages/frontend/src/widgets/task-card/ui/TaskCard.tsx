@@ -16,25 +16,33 @@ export type TaskCardProps = {
 export const TaskCard = ({ task }: TaskCardProps) => {
   const taskCardViewModel = getTaskCardViewModel(task);
 
+  const isDisabled = taskCardViewModel.titleTone === "muted";
+
   return (
-    <div
-      className={
-        taskCardViewModel.titleTone === "muted"
-          ? `${styles.card} ${styles.cardDisabled}`
-          : styles.card
-      }
-    >
-      <div className={styles.wrapper}>
-        <div className={styles.image}>
-          <img
-            className={styles.imageImg}
-            src={taskCardViewModel.imageUrl}
-            alt={taskCardViewModel.title}
-          />
-          {taskCardViewModel.titleTone === "muted" && (
-            <div className={styles.imageDisabledOverlay} />
+    <div className={isDisabled ? `${styles.card} ${styles.cardDisabled}` : styles.card}>
+      <div className={styles.imageWrapper}>
+        <div className={styles.imageFrame}>
+          {taskCardViewModel.preview.kind === "split" ? (
+            <div className={styles.splitStack}>
+              <img
+                className={styles.splitStackImage}
+                src={taskCardViewModel.preview.topImageUrl}
+                alt={taskCardViewModel.title}
+              />
+              <img
+                className={styles.splitStackImage}
+                src={taskCardViewModel.preview.bottomImageUrl}
+                alt={taskCardViewModel.title}
+              />
+            </div>
+          ) : (
+            <img
+              className={styles.image}
+              src={taskCardViewModel.preview.imageUrl}
+              alt={taskCardViewModel.title}
+            />
           )}
-          <div className={styles.imageOverlay} />
+          {isDisabled && <div className={styles.imageDisabledOverlay} />}
         </div>
 
         {taskCardViewModel.badge && (
@@ -65,37 +73,35 @@ export const TaskCard = ({ task }: TaskCardProps) => {
               height={16}
               className={styles.unsupportedIcon}
             />
-            <Text size="xs" weight="bold" className={styles.unsupportedText}>
-              {taskCardViewModel.unsupported.message}
+            <Text size="ms" weight="medium" className={styles.unsupportedText}>
+              {taskCardViewModel.unsupported.overlayMessage}
             </Text>
           </div>
         )}
+      </div>
 
-        <div className={styles.textRow}>
-          <div className={styles.textWrapper}>
-            <Text
-              size="md"
-              weight="medium"
-              className={
-                taskCardViewModel.titleTone === "muted"
-                  ? `${styles.title} ${styles.titleDisabled}`
-                  : styles.title
-              }
-            >
-              {taskCardViewModel.title}
-            </Text>
-          </div>
-          {taskCardViewModel.actions.showDownload && (
-            <IconButton
-              label="Download"
-              iconSrc={downloadIcon}
-              iconWidth={18}
-              iconHeight={18}
-              className={styles.actionButton}
-              iconClassName={styles.actionIcon}
-            />
-          )}
+      <div className={styles.infoRow}>
+        <div className={styles.pose}>
+          <img className={styles.poseImage} src={taskCardViewModel.poseImageUrl} alt="" />
+          <div className={styles.poseOverlay} />
         </div>
+
+        <div className={styles.textWrapper}>
+          <Text size="sm" weight="medium" className={styles.title}>
+            {taskCardViewModel.infoTitle}
+          </Text>
+        </div>
+
+        {taskCardViewModel.actions.showDownload && (
+          <IconButton
+            label="Download"
+            iconSrc={downloadIcon}
+            iconWidth={18}
+            iconHeight={18}
+            className={styles.actionButton}
+            iconClassName={styles.actionIcon}
+          />
+        )}
       </div>
     </div>
   );

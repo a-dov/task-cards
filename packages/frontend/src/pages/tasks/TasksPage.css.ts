@@ -45,7 +45,7 @@ export const content = style({
 
 export const taskGrid = style({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, 228px)",
+  gridTemplateColumns: "repeat(auto-fill, 212px)",
   gap: 16,
   justifyContent: "start",
 });
