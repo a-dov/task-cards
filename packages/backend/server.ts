@@ -91,7 +91,10 @@ const Task = builder.simpleObject("Task", {
 });
 
 type MockTask = {
+  id: string;
+  title: string;
   status: "PROCESSING" | "COMPLETED";
+  eta: string;
   resultImageUrl: string | null;
   config:
     | { __typename: "OnModelTaskConfig"; image: string }
@@ -151,6 +154,7 @@ const pickMockResultImage = () => {
 };
 
 const createTask = (task: {
+  id?: string;
   title: string;
   status: "PROCESSING" | "COMPLETED";
   eta: string;
@@ -163,7 +167,7 @@ const createTask = (task: {
         products: Array<{ type: "TOP" | "BOTTOM" | "DRESS"; image: string }>;
       };
 }) => ({
-  id: crypto.randomUUID(),
+  id: task.id ?? crypto.randomUUID(),
   ...task,
 });
 
@@ -228,13 +232,128 @@ const generateTask = () => {
   });
 };
 
-const MOCK_TASKS = [...createDemoTasks(), ...Array.from({ length: 6 }, generateTask)];
+faker.seed(42);
+
+const TASKS = [
+  ...createDemoTasks(),
+  ...MOCK_TASKS_SOURCE.slice(0, 25).map((task, index) =>
+    createTask({
+      ...task,
+      id: `mock-${index}`,
+    }),
+  ),
+  ...Array.from({ length: 200 }, generateTask),
+];
+
+const MAX_TASKS = 10_000;
+
+const DEFAULT_PAGE_SIZE = 24;
+const MAX_PAGE_SIZE = 60;
+
+const clampPageSize = (value: number): number =>
+  Math.max(1, Math.min(MAX_PAGE_SIZE, Math.floor(value)));
+
+const encodeCursor = (index: number): string =>
+  Buffer.from(String(index), "utf8").toString("base64");
+
+const decodeCursor = (cursor: string): number => {
+  const decoded = Buffer.from(cursor, "base64").toString("utf8");
+  const index = Number.parseInt(decoded, 10);
+  if (!Number.isFinite(index) || index < 0) {
+    throw new Error("Invalid cursor");
+  }
+  return index;
+};
+
+const PageInfo = builder.simpleObject("PageInfo", {
+  fields: (t) => ({
+    endCursor: t.string({
+      nullable: true,
+    }),
+    hasNextPage: t.boolean({
+      nullable: false,
+    }),
+  }),
+});
+
+const TaskEdge = builder.simpleObject("TaskEdge", {
+  fields: (t) => ({
+    cursor: t.string({
+      nullable: false,
+    }),
+    node: t.field({
+      type: Task,
+      nullable: false,
+    }),
+  }),
+});
+
+const TasksConnection = builder.simpleObject("TasksConnection", {
+  fields: (t) => ({
+    edges: t.field({
+      type: [TaskEdge],
+      nullable: false,
+    }),
+    pageInfo: t.field({
+      type: PageInfo,
+      nullable: false,
+    }),
+  }),
+});
+
+const ensureTasksCount = (targetCount: number) => {
+  const clampedTarget = Math.min(targetCount, MAX_TASKS);
+  while (TASKS.length < clampedTarget) {
+    TASKS.push(generateTask());
+  }
+};
 
 builder.queryType({
   fields: (t) => ({
     tasks: t.field({
       type: [Task],
-      resolve: () => MOCK_TASKS,
+      resolve: () => TASKS,
+    }),
+    tasksConnection: t.field({
+      type: TasksConnection,
+      args: {
+        first: t.arg.int(),
+        after: t.arg.string(),
+      },
+      resolve: (_root, args) => {
+        const pageSize = clampPageSize(args.first ?? DEFAULT_PAGE_SIZE);
+        const startIndex = args.after ? decodeCursor(args.after) + 1 : 0;
+        const endIndexExclusive = Math.min(startIndex + pageSize, MAX_TASKS);
+
+        if (startIndex >= MAX_TASKS) {
+          return {
+            edges: [],
+            pageInfo: {
+              endCursor: null,
+              hasNextPage: false,
+            },
+          };
+        }
+
+        ensureTasksCount(endIndexExclusive);
+        const slice = TASKS.slice(startIndex, endIndexExclusive);
+
+        const edges = slice.map((node, index) => {
+          const cursor = encodeCursor(startIndex + index);
+          return { cursor, node };
+        });
+
+        const endCursor = edges.length ? edges[edges.length - 1].cursor : null;
+        const hasNextPage = endIndexExclusive < MAX_TASKS;
+
+        return {
+          edges,
+          pageInfo: {
+            endCursor,
+            hasNextPage,
+          },
+        };
+      },
     }),
   }),
 });
