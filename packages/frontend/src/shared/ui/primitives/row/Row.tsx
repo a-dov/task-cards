@@ -1,5 +1,5 @@
 import React, { HTMLAttributes, PropsWithChildren } from "react";
-import { row } from "@/components/primitives/row/row.css.ts";
+import { row } from "@/shared/ui/primitives/row/row.css.ts";
 import clsx from "clsx";
 
 export const Row = React.forwardRef(
