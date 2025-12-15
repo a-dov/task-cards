@@ -1,6 +1,8 @@
 import { getTaskCardViewModel } from "@/entities/task/model/taskCardViewModel";
 import { Task } from "@/entities/task/model/types";
 import { Badge } from "@/shared/ui/primitives/badge/Badge.tsx";
+import { Icon } from "@/shared/ui/primitives/icon/Icon";
+import { IconButton } from "@/shared/ui/primitives/iconButton/IconButton";
 import { Text } from "@/shared/ui/primitives/text/Text.tsx";
 import * as styles from "@/widgets/task-card/ui/TaskCard.css.ts";
 import clockIcon from "@/shared/assets/icons/clock.svg";
@@ -42,7 +44,13 @@ export const TaskCard = ({ task }: TaskCardProps) => {
               variant="gray"
               size="sm"
               before={
-                <img className={styles.badgeIcon} src={clockIcon} alt="" aria-hidden="true" />
+                <Icon
+                  src={clockIcon}
+                  decorative
+                  width={12}
+                  height={12}
+                  className={styles.badgeIcon}
+                />
               }
             />
           </div>
@@ -50,7 +58,13 @@ export const TaskCard = ({ task }: TaskCardProps) => {
 
         {taskCardViewModel.unsupported && (
           <div className={styles.unsupportedOverlay}>
-            <img className={styles.unsupportedIcon} src={badImageIcon} alt="" aria-hidden="true" />
+            <Icon
+              src={badImageIcon}
+              decorative
+              width={16}
+              height={16}
+              className={styles.unsupportedIcon}
+            />
             <Text size="xs" weight="bold" className={styles.unsupportedText}>
               {taskCardViewModel.unsupported.message}
             </Text>
@@ -72,9 +86,14 @@ export const TaskCard = ({ task }: TaskCardProps) => {
             </Text>
           </div>
           {taskCardViewModel.actions.showDownload && (
-            <button type="button" className={styles.actionButton} aria-label="Download">
-              <img className={styles.actionIcon} src={downloadIcon} alt="" aria-hidden="true" />
-            </button>
+            <IconButton
+              label="Download"
+              iconSrc={downloadIcon}
+              iconWidth={18}
+              iconHeight={18}
+              className={styles.actionButton}
+              iconClassName={styles.actionIcon}
+            />
           )}
         </div>
       </div>
