@@ -1,11 +1,9 @@
-import React, { HTMLAttributes, PropsWithChildren } from "react";
+import React, { PropsWithChildren } from "react";
 import { row } from "@/shared/ui/primitives/row/row.css.ts";
 import clsx from "clsx";
 
-export const Row = React.forwardRef(
-  (props: PropsWithChildren<HTMLAttributes<any>>, ref: React.ForwardedRef<HTMLDivElement>) => {
-    const { className, ...rest } = props;
+export type RowProps = PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>;
 
-    return <div className={clsx(row, className)} {...rest} ref={ref} />;
-  },
-);
+export const Row = React.forwardRef<HTMLDivElement, RowProps>(({ className, ...rest }, ref) => {
+  return <div ref={ref} className={clsx(row, className)} {...rest} />;
+});

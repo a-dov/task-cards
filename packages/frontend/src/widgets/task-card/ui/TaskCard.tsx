@@ -1,5 +1,8 @@
+import { memo } from "react";
+import clsx from "clsx";
 import { getTaskCardViewModel } from "@/entities/task/model/taskCardViewModel";
 import { Task } from "@/entities/task/model/types";
+import { TaskPreview } from "@/entities/task/ui/taskPreview/TaskPreview";
 import { Badge } from "@/shared/ui/primitives/badge/Badge.tsx";
 import { Icon } from "@/shared/ui/primitives/icon/Icon";
 import { IconButton } from "@/shared/ui/primitives/iconButton/IconButton";
@@ -11,39 +14,37 @@ import badImageIcon from "@/shared/assets/icons/badImage.svg";
 
 export type TaskCardProps = {
   task: Task;
+  onOpen?: (task: Task) => void;
 };
 
-export const TaskCard = ({ task }: TaskCardProps) => {
+export const TaskCard = memo(({ task, onOpen }: TaskCardProps) => {
   const taskCardViewModel = getTaskCardViewModel(task);
 
-  const isDisabled = taskCardViewModel.titleTone === "muted";
+  const isDisabled = taskCardViewModel.isDisabled;
 
   return (
-    <div className={isDisabled ? `${styles.card} ${styles.cardDisabled}` : styles.card}>
+    <div
+      className={clsx(styles.card, onOpen && styles.cardInteractive)}
+      role={onOpen ? "button" : undefined}
+      tabIndex={onOpen ? 0 : undefined}
+      onClick={onOpen ? () => onOpen(task) : undefined}
+      onKeyDown={
+        onOpen
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onOpen(task);
+              }
+            }
+          : undefined
+      }
+    >
       <div className={styles.imageWrapper}>
-        <div className={styles.imageFrame}>
-          {taskCardViewModel.preview.kind === "split" ? (
-            <div className={styles.splitStack}>
-              <img
-                className={styles.splitStackImage}
-                src={taskCardViewModel.preview.topImageUrl}
-                alt={taskCardViewModel.title}
-              />
-              <img
-                className={styles.splitStackImage}
-                src={taskCardViewModel.preview.bottomImageUrl}
-                alt={taskCardViewModel.title}
-              />
-            </div>
-          ) : (
-            <img
-              className={styles.image}
-              src={taskCardViewModel.preview.imageUrl}
-              alt={taskCardViewModel.title}
-            />
-          )}
-          {isDisabled && <div className={styles.imageDisabledOverlay} />}
-        </div>
+        <TaskPreview
+          preview={taskCardViewModel.preview}
+          alt={taskCardViewModel.title}
+          overlay={isDisabled ? <div className={styles.imageDisabledOverlay} /> : null}
+        />
 
         {taskCardViewModel.badge && (
           <div className={styles.badge}>
@@ -87,7 +88,11 @@ export const TaskCard = ({ task }: TaskCardProps) => {
         </div>
 
         <div className={styles.textWrapper}>
-          <Text size="sm" weight="medium" className={styles.title}>
+          <Text
+            size="sm"
+            weight="medium"
+            className={clsx(styles.title, isDisabled && styles.titleDisabled)}
+          >
             {taskCardViewModel.infoTitle}
           </Text>
         </div>
@@ -98,11 +103,11 @@ export const TaskCard = ({ task }: TaskCardProps) => {
             iconSrc={downloadIcon}
             iconWidth={18}
             iconHeight={18}
-            className={styles.actionButton}
             iconClassName={styles.actionIcon}
+            onClick={(event) => event.stopPropagation()}
           />
         )}
       </div>
     </div>
   );
-};
+});

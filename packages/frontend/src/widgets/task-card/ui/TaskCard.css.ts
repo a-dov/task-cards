@@ -13,56 +13,21 @@ export const card = style({
   borderRadius: 8,
 });
 
-export const cardDisabled = style({});
+export const cardInteractive = style({
+  cursor: "pointer",
+  selectors: {
+    "&:focus-visible": {
+      outline: `2px solid ${themeVars.color.primary["400"]}`,
+      outlineOffset: 2,
+    },
+  },
+});
 
 export const imageWrapper = style({
   position: "relative",
   isolation: "isolate",
   width: 212,
   height: 283,
-});
-
-export const imageFrame = style({
-  boxSizing: "border-box",
-  position: "relative",
-  width: 212,
-  height: 283,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  borderRadius: 8,
-  overflow: "hidden",
-  border: `1px solid ${themeVars.color.gray["200"]}`,
-  background: themeVars.color.gray["200"],
-});
-
-export const image = style({
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
-  display: "block",
-});
-
-export const splitStack = style({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  padding: 0,
-  gap: 4,
-  width: 110,
-  height: 224,
-});
-
-export const splitStackImage = style({
-  boxSizing: "border-box",
-  width: 110,
-  height: 110,
-  objectFit: "cover",
-  display: "block",
-  border: `1px solid ${themeVars.color.white}`,
-  boxShadow: "0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03)",
-  borderRadius: 8,
 });
 
 export const imageDisabledOverlay = style({
@@ -167,8 +132,6 @@ export const title = style({
 export const titleDisabled = style({
   color: themeVars.color.gray["400"],
 });
-
-export const actionButton = style({});
 
 export const actionIcon = style({
   width: 18,

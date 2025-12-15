@@ -29,14 +29,6 @@ export const meta = style({
   color: themeVars.color.gray["600"],
 });
 
-export const button = style({
-  border: `1px solid ${themeVars.color.gray["300"]}`,
-  borderRadius: 10,
-  padding: "8px 12px",
-  background: themeVars.color.white,
-  cursor: "pointer",
-});
-
 export const content = style({
   maxWidth: 1200,
   margin: "0 auto",
