@@ -1,5 +1,23 @@
-import { createTheme, styleVariants } from "@vanilla-extract/css";
+import { createTheme, fontFace, globalStyle, styleVariants } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
+import interTtf from "@/shared/assets/fonts/inter/Inter-VariableFont_opsz,wght.ttf";
+import interItalicTtf from "@/shared/assets/fonts/inter/Inter-Italic-VariableFont_opsz,wght.ttf";
+
+const inter = fontFace({
+  src: `url(${interTtf}) format("truetype")`,
+  fontDisplay: "swap",
+  fontStyle: "normal",
+  fontWeight: "100 900",
+});
+
+fontFace({
+  src: `url(${interItalicTtf}) format("truetype")`,
+  fontDisplay: "swap",
+  fontStyle: "italic",
+  fontWeight: "100 900",
+});
+
+const fontStack = `${inter}, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif`;
 
 export const [theme, themeVars] = createTheme({
   color: {
@@ -86,7 +104,7 @@ export const shadow = styleVariants({
 
 export const typography = {
   display: recipe({
-    base: { fontFamily: "Inter" },
+    base: { fontFamily: fontStack },
     variants: {
       size: {
         xxl: { fontSize: 72, lineHeight: "90px", letterSpacing: -1.44 },
@@ -110,7 +128,7 @@ export const typography = {
     },
   }),
   text: recipe({
-    base: { fontFamily: "Inter", whiteSpace: "pre-line" },
+    base: { fontFamily: fontStack, whiteSpace: "pre-line" },
     variants: {
       weight: {
         regular: {
@@ -147,3 +165,20 @@ export const breakpoints = {
 export const screens = Object.fromEntries(
   Object.entries(breakpoints).map(([key, value]) => [key, `screen and (min-width: ${value})`]),
 ) as Record<keyof typeof breakpoints, string>;
+
+globalStyle("*, *::before, *::after", {
+  boxSizing: "border-box",
+});
+
+globalStyle("html, body", {
+  margin: 0,
+  padding: 0,
+});
+
+globalStyle("body", {
+  fontFamily: fontStack,
+  background: themeVars.color.gray["50"],
+  color: themeVars.color.gray["900"],
+  WebkitFontSmoothing: "antialiased",
+  MozOsxFontSmoothing: "grayscale",
+});
