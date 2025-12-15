@@ -2,84 +2,149 @@
   "data": {
     "tasks": [
       {
-        "id": "18759dea-617e-4419-8fcc-dc2f03003b50",
-        "eta": "2024-10-30T18:18:21.212Z",
-        "imageUrl": "https://loremflickr.com/2700/2542?lock=8277819212113278",
+        "id": "6c851436-7747-48a3-a27c-2b35f0a0d60c",
+        "eta": "2024-10-31T16:37:36.953Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://picsum.photos/seed/Zl9onsLPaA/3019/3785"
+        },
         "resultImageUrl": null,
         "status": "PROCESSING",
-        "title": "ait calamitas usitas ut antepono"
+        "title": "vereor sed animus neque cedo accusator teres"
       },
       {
-        "id": "bcac092b-fa50-47b8-92e2-b3ec3891c111",
-        "eta": "2024-10-01T01:50:20.052Z",
-        "imageUrl": "https://picsum.photos/seed/Yh7Q0mY3/341/993",
-        "resultImageUrl": "https://loremflickr.com/3148/162?lock=7941612033710014",
-        "status": "COMPLETED",
-        "title": "esse reprehenderit cometes appono arma asperiores carmen"
-      },
-      {
-        "id": "cfface5a-4096-4b98-80f7-9fcf6b88fcb0",
-        "eta": "2023-12-25T19:17:54.530Z",
-        "imageUrl": "https://picsum.photos/seed/eWLir/1145/3664",
-        "resultImageUrl": null,
-        "status": "COMPLETED",
-        "title": "error bellum cattus quas tamquam decerno taceo"
-      },
-      {
-        "id": "07c2a68f-495e-4ddb-b8fc-8f4f7a4b1b1b",
-        "eta": "2024-10-30T12:36:45.007Z",
-        "imageUrl": "https://loremflickr.com/3138/2915?lock=3540811949328218",
+        "id": "53c5519f-a82c-4a7a-99e3-2dfb7b075d2e",
+        "eta": "2024-10-30T00:24:05.949Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://picsum.photos/seed/wqGpg2eiM/572/478"
+        },
         "resultImageUrl": null,
         "status": "PROCESSING",
-        "title": "ante calcar crux dolore corroboro allatus porro fugit"
+        "title": "eaque degenero credo teneo vacuus vir"
       },
       {
-        "id": "615a442b-630e-41ca-b1c0-938a2d94a1b6",
-        "eta": "2024-02-27T16:15:07.174Z",
-        "imageUrl": "https://loremflickr.com/2937/1659?lock=2811435055163847",
-        "resultImageUrl": "https://loremflickr.com/2293/1123?lock=5367644048607075",
-        "status": "COMPLETED",
-        "title": "desolo coniecto"
-      },
-      {
-        "id": "7f0a8f1b-ba2a-4e9d-8ba0-5a5ce03d5d14",
-        "eta": "2023-12-31T00:43:30.074Z",
-        "imageUrl": "https://picsum.photos/seed/vjiXdN/1158/307",
-        "resultImageUrl": "https://loremflickr.com/377/193?lock=8676606364340996",
-        "status": "COMPLETED",
-        "title": "vulnus adopto vorax aureus bonus spoliatio paens condico"
-      },
-      {
-        "id": "f8cb6790-9caf-4ea0-8bb2-be00bfe107e3",
-        "eta": "2024-10-30T17:57:06.794Z",
-        "imageUrl": "https://picsum.photos/seed/Bgr0I/104/512",
+        "id": "31294101-7aa8-46fc-bd56-964a1db7d313",
+        "eta": "2024-10-31T09:57:01.497Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://loremflickr.com/3665/1080?lock=518836015984396"
+        },
         "resultImageUrl": null,
         "status": "PROCESSING",
-        "title": "aptus dens ancilla verumtamen laudantium succurro audentia virtus"
+        "title": "vehemens volubilis bellicus officiis taedium carus corrigo"
       },
       {
-        "id": "39cacf6d-6edd-4906-9f01-61deeb15f706",
-        "eta": "2024-06-21T00:10:04.180Z",
-        "imageUrl": "https://picsum.photos/seed/pfUquve/3719/1184",
-        "resultImageUrl": "https://loremflickr.com/2473/1225?lock=7348935234490437",
-        "status": "COMPLETED",
-        "title": "reprehenderit trucido cariosus vobis"
+        "id": "afc0f2ca-6825-4515-8b1a-cea0dcb5e12f",
+        "eta": "2024-10-30T13:44:39.374Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://picsum.photos/seed/hBVJB/45/1022"
+        },
+        "resultImageUrl": null,
+        "status": "PROCESSING",
+        "title": "aggredior trucido"
       },
       {
-        "id": "3f37fbcf-11b6-4d61-ba8b-6a5a3f5c2152",
-        "eta": "2024-10-24T23:42:16.563Z",
-        "imageUrl": "https://loremflickr.com/2265/3832?lock=1674269699173059",
-        "resultImageUrl": "https://loremflickr.com/1157/1760?lock=6961505771208686",
+        "id": "784bb733-c893-4a0f-a511-026bfefd7972",
+        "eta": "2024-09-14T15:57:04.637Z",
+        "config": {
+          "__typename": "FlatLayTaskConfig",
+          "pose": {
+            "id": "daeda3eb-97ba-4a52-a027-f4f7b0a33391",
+            "image": "https://loremflickr.com/2744/2290?lock=2791428119552382"
+          },
+          "products": [
+            {
+              "image": "https://picsum.photos/seed/m0JJDmE/2144/1487",
+              "type": "BOTTOM"
+            },
+            {
+              "image": "https://loremflickr.com/2961/322?lock=8544844443658240",
+              "type": "TOP"
+            }
+          ]
+        },
+        "resultImageUrl": "https://loremflickr.com/742/1426?lock=2138118727082528",
         "status": "COMPLETED",
-        "title": "enim vacuus patria vestrum aggero"
+        "title": "thorax sopor sub"
       },
       {
-        "id": "8b4a8772-775c-4ac8-b4f4-eea0167dc58a",
-        "eta": "2024-01-22T16:40:41.436Z",
-        "imageUrl": "https://picsum.photos/seed/QDdK8Qu/3257/206",
-        "resultImageUrl": "https://picsum.photos/seed/8q2z6bO/1426/1131",
+        "id": "4ee681e1-01e8-4c01-b27c-d62e1df58a89",
+        "eta": "2024-10-30T10:19:39.691Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://picsum.photos/seed/99qGEoRSk/1122/2413"
+        },
+        "resultImageUrl": null,
+        "status": "PROCESSING",
+        "title": "terreo annus officiis calamitas terreo ustilo denego"
+      },
+      {
+        "id": "cde1f1f4-b5cb-42f9-9914-f9f9529c6de3",
+        "eta": "2024-04-03T11:25:39.786Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://loremflickr.com/3004/1858?lock=6410582195488812"
+        },
+        "resultImageUrl": "https://picsum.photos/seed/YHIUA7E/2779/1528",
         "status": "COMPLETED",
-        "title": "admiratio carbo umerus ceno deprecator statua arguo conicio"
+        "title": "aetas termes usus barba"
+      },
+      {
+        "id": "047393fd-df8a-4d14-8c0f-f6e7d89816eb",
+        "eta": "2024-06-10T19:50:57.569Z",
+        "config": {
+          "__typename": "FlatLayTaskConfig",
+          "pose": {
+            "id": "7415ef02-f718-4413-8877-4c35533f38c9",
+            "image": "https://loremflickr.com/2882/1892?lock=5111872122250898"
+          },
+          "products": [
+            {
+              "image": "https://picsum.photos/seed/FabhZ9/3450/1153",
+              "type": "DRESS"
+            }
+          ]
+        },
+        "resultImageUrl": "https://loremflickr.com/736/540?lock=2990300282596787",
+        "status": "COMPLETED",
+        "title": "thymum defendo derelinquo valens admitto atrox abbas"
+      },
+      {
+        "id": "528676d6-2055-44c1-83dc-a880d4d1738d",
+        "eta": "2024-02-04T07:51:15.791Z",
+        "config": {
+          "__typename": "FlatLayTaskConfig",
+          "pose": {
+            "id": "b73d9e5d-c1d8-4bd1-80a1-28ae05c4d706",
+            "image": "https://loremflickr.com/1309/1658?lock=4047191165399056"
+          },
+          "products": [
+            {
+              "image": "https://loremflickr.com/3768/3036?lock=2946794549690923",
+              "type": "TOP"
+            },
+            {
+              "image": "https://loremflickr.com/474/2855?lock=1658392093204489",
+              "type": "BOTTOM"
+            }
+          ]
+        },
+        "resultImageUrl": "https://picsum.photos/seed/Yv1Xo/2445/1647",
+        "status": "COMPLETED",
+        "title": "cui atque appello crinis valetudo strenuus ullam tego"
+      },
+      {
+        "id": "a0fcf74e-c585-44ef-8475-0b37d1e7cb44",
+        "eta": "2024-10-29T18:55:53.364Z",
+        "config": {
+          "__typename": "OnModelTaskConfig",
+          "image": "https://loremflickr.com/3929/2123?lock=7014047439418696"
+        },
+        "resultImageUrl": null,
+        "status": "PROCESSING",
+        "title": "coma creber caelum utroque"
       }
     ]
   }

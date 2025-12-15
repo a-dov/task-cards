@@ -1,15 +1,8 @@
 import { fetchGraphQL } from "@/shared/api/fetchGraphQL";
-import { Task, TaskStatus } from "@/entities/task/model/types";
+import { Task } from "@/entities/task/model/types";
 
 type TasksQueryResponse = {
-  tasks: Array<{
-    id: string;
-    title: string;
-    imageUrl: string;
-    status: TaskStatus;
-    resultImageUrl: string | null;
-    eta?: string | null;
-  }>;
+  tasks: Task[];
 };
 
 const TASKS_QUERY = `
@@ -17,10 +10,25 @@ const TASKS_QUERY = `
     tasks {
       id
       title
-      imageUrl
       status
       resultImageUrl
       eta
+      config {
+        __typename
+        ... on OnModelTaskConfig {
+          image
+        }
+        ... on FlatLayTaskConfig {
+          pose {
+            id
+            image
+          }
+          products {
+            type
+            image
+          }
+        }
+      }
     }
   }
 `;
