@@ -15,7 +15,7 @@ export const container = recipe({
         padding: "2px 6px",
       },
       sm: {
-        padding: "2px 8px",
+        padding: "2px 8px 2px 6px",
       },
       md: {
         padding: "4px 12px",
@@ -24,8 +24,8 @@ export const container = recipe({
     color: {
       gray: {
         background: themeVars.color.gray["200"],
-        color: themeVars.color.gray["700"],
-        border: `1px solid ${themeVars.color.gray["400"]}`,
+        color: themeVars.color.gray["600"],
+        border: `1px solid ${themeVars.color.gray["300"]}`,
       },
     },
   },
